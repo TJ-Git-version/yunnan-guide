@@ -398,6 +398,54 @@
   .pill.no{color:#9a6a5a;background:#f6eae4;border-color:#e6cdc2}
   .pill.pass{color:#6b7280;background:#f1efe9;border-color:#ddd7c9}
 
+  /* ---------- Food ---------- */
+  .food-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .food-card{
+    --accent:var(--pine-2);
+    background:var(--card);border:1px solid var(--line);
+    border-top:3px solid var(--accent);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .food-card[data-city="kunming"]{--accent:var(--kunming)}
+  .food-card[data-city="dali"]{--accent:var(--dali)}
+  .food-card[data-city="lijiang"]{--accent:var(--lijiang)}
+  .food-card[data-city="shangrila"]{--accent:var(--shangrila)}
+  .food-head{
+    display:flex;align-items:center;gap:10px;
+    padding:16px 20px 12px;border-bottom:1px dashed #e3d7c2;
+    background:linear-gradient(180deg,#fffdf8,#faf4e8);
+  }
+  .food-head .city-dot{
+    width:10px;height:10px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px rgba(180,90,60,.10);flex:0 0 auto;
+  }
+  .food-head h3{font-size:21px}
+  .food-head .food-count{
+    margin-left:auto;font-size:11px;letter-spacing:.12em;color:var(--muted);
+  }
+  .food-sum{
+    padding:12px 20px 0;font-size:12.8px;color:var(--muted);line-height:1.65;
+  }
+  .food-list{list-style:none;margin:0;padding:6px 20px 4px;flex:1}
+  .food-list li{padding:10px 0;border-bottom:1px dashed #efe6d4}
+  .food-list li:last-child{border-bottom:none}
+  .f-name{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-family:"Songti SC",serif;font-size:14.5px;font-weight:700;color:var(--ink);
+  }
+  .f-tag{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:10.5px;font-weight:400;letter-spacing:.04em;color:#6d5a3d;
+    background:#f7eeda;border:1px solid #ebdcc0;border-radius:999px;padding:1px 8px;
+  }
+  .food-list p{font-size:13px;color:#5b6a64;line-height:1.6;margin-top:3px}
+  .food-list p b{color:var(--accent);font-weight:600}
+  .food-src{
+    padding:10px 20px 14px;font-size:11px;color:#a99c86;line-height:1.5;
+    border-top:1px solid #f0e8d8;
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width:820px){
     .hero{padding:66px 18px 130px}
@@ -408,6 +456,7 @@
     .grid-4{grid-template-columns:1fr 1fr}
     .checklist{grid-template-columns:1fr}
     .grid-2{grid-template-columns:1fr}
+    .food-grid{grid-template-columns:1fr}
     .b-row{grid-template-columns:88px 1fr 92px;gap:10px}
     .sec-head .en{display:none}
     .tl-row{grid-template-columns:76px 1fr;gap:12px}
@@ -429,7 +478,7 @@
     .meta span{border-color:#fff}
     main{max-width:none;padding:0 8mm 8mm}
     section{padding-top:18px}
-    .day,.table-wrap,.journey-wrap,.budget,.stay,.tip,.check,.backup{
+    .day,.table-wrap,.journey-wrap,.budget,.stay,.tip,.check,.backup,.food-card{
       box-shadow:none;break-inside:avoid;
     }
     .day{margin-top:12px}
@@ -474,6 +523,7 @@
     <a href="#transport">交通</a>
     <a href="#choices">取舍</a>
     <a href="#days">逐日行程</a>
+    <a href="#food">美食</a>
     <a href="#stay">住宿</a>
     <a href="#booking">订票</a>
     <a href="#budget">预算</a>
@@ -974,10 +1024,184 @@
     </article>
   </section>
 
+  <!-- ================= FOOD ================= -->
+  <section id="food">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2>四城吃什么</h2>
+      <span class="en">Eat</span>
+    </div>
+    <p class="lead">
+      按小红书本地人合集、游客无广复盘整理，优先留“本地人常去、人均低、顺路”的店，纯网红拍照店不排。
+      价格为笔记提到的参考价，营业时间和菜单以出发当天地图/点评为准。
+    </p>
+
+    <div class="food-grid">
+
+      <!-- 昆明 -->
+      <article class="food-card" data-city="kunming">
+        <div class="food-head"><span class="city-dot"></span><h3>昆明</h3><span class="food-count">8 家 · 米线为主</span></div>
+        <p class="food-sum">落地第一晚和第二天白天，围绕昆明站、翠湖、老街吃，米线和小吃为主，正餐留一顿汽锅鸡。</p>
+        <ul class="food-list">
+          <li>
+            <div class="f-name">卷尔小锅 <span class="f-tag">昆明站</span></div>
+            <p>小锅米线汤鲜、价格实惠，<b>孃孃自制泡菜</b>是灵魂；落地或赶动车前顺路。</p>
+          </li>
+          <li>
+            <div class="f-name">老顾客琳琳小吃 <span class="f-tag">30 年老店</span></div>
+            <p>小区里的老店，<b>卤面、卤米线</b>都好吃，辣度偏高，点单记得说少辣；只吃米线不用排长队。</p>
+          </li>
+          <li>
+            <div class="f-name">四方小炒 <span class="f-tag">下饭</span></div>
+            <p>炒菜几乎闭眼点，锅气足、巨下饭；人多可以每样来一份，干饭人首选。</p>
+          </li>
+          <li>
+            <div class="f-name">板桥老燕凉卷粉 <span class="f-tag">凉品</span></div>
+            <p><b>抓抓粉、豌豆粉、卷粉</b>都有两种可选，推荐酸甜辣口味，开胃不腻。</p>
+          </li>
+          <li>
+            <div class="f-name">厚香软烧饵块 <span class="f-tag">早餐</span></div>
+            <p>本地人经典早点，<b>饵块夹油条</b>，甜酱/咸酱自己选，小菜随意加。</p>
+          </li>
+          <li>
+            <div class="f-name">米香香米浆粑粑 <span class="f-tag">早餐</span></div>
+            <p>鸡蛋加米浆现摊的老昆明小吃，米香软糯，甜度可选，适合当第二天早餐。</p>
+          </li>
+          <li>
+            <div class="f-name">还想吃涮菜（清真） <span class="f-tag">小吃</span></div>
+            <p>酸辣粉可选菜+粉或纯菜，配<b>冰稀饭、卤面、炸洋芋、烤牛肉串</b>一起点。</p>
+          </li>
+          <li>
+            <div class="f-name">篆新农贸市场 <span class="f-tag">市场</span></div>
+            <p>大掌门鸡脚、豆香园等小吃集中，适合一次尝多样；海晏村俏妈豌豆粉的抓抓粉/宽粉小份约 <b>¥9</b>，要早去。</p>
+          </li>
+        </ul>
+        <p class="food-src">来源：小红书 @爱吃不胖《昆明自己一人经常去吃的…（18家）》、@左撇jiao《2026来昆明！！我最推荐的美食！！（本地人版）》</p>
+      </article>
+
+      <!-- 大理 -->
+      <article class="food-card" data-city="dali">
+        <div class="food-head"><span class="city-dot"></span><h3>大理</h3><span class="food-count">9 家 · 白族味</span></div>
+        <p class="food-sum">古城吃白族菜和菌子火锅，环湖那天在喜洲解决午餐，晚餐回古城人民路。</p>
+        <ul class="food-list">
+          <li>
+            <div class="f-name">老渔家·白族石板烧·野生菌火锅 <span class="f-tag">古城</span></div>
+            <p>本地几十年老店，<b>百香果牛肉、山野吊龙</b>酸香柔和，晚上有金花歌舞，适合第一晚正餐。</p>
+          </li>
+          <li>
+            <div class="f-name">老青莎·现炒云南菜 <span class="f-tag">小巷</span></div>
+            <p>藏在古城小巷，本地人常来；<b>虫拼、腊肉焖洋芋</b>是地道山野风味，别处少见。</p>
+          </li>
+          <li>
+            <div class="f-name">野苏朵火锅 <span class="f-tag">菌子</span></div>
+            <p>点双拼鸳鸯锅兼顾口味，<b>野生菌拼盘</b>是重点，见手青一定煮熟再吃。</p>
+          </li>
+          <li>
+            <div class="f-name">炙三里云南山野烤肉 <span class="f-tag">烤肉</span></div>
+            <p><b>无量山黑猪肉、雪花牛肋条</b>炭火慢烤，不靠重腌料，肉香质朴，本地人常来。</p>
+          </li>
+          <li>
+            <div class="f-name">口缸米线 <span class="f-tag">米线</span></div>
+            <p>老式口缸盛装，汤底偏浓，加酸菜肉末，是古城里很有烟火气的一碗。</p>
+          </li>
+          <li>
+            <div class="f-name">豌豆粉 / 稀豆粉 <span class="f-tag">小吃</span></div>
+            <p>豌豆粉切块淋醋、辣椒油、香菜，酸辣开胃；<b>稀豆粉</b>配油条或饵丝更顺口。</p>
+          </li>
+          <li>
+            <div class="f-name">生皮 <span class="f-tag">白族菜</span></div>
+            <p>火烤后的猪皮肉切片，配<b>梅子糊辣子蘸水</b>，是大理特色，但要能接受生食再点。</p>
+          </li>
+          <li>
+            <div class="f-name">山里人家 <span class="f-tag">下饭</span></div>
+            <p>小门店、味道扎实，<b>芒果牛肉</b>很下饭，汤也鲜；四个人点一桌容易吃撑。</p>
+          </li>
+          <li>
+            <div class="f-name">张家小院 <span class="f-tag">早餐</span></div>
+            <p>本地人开的早餐店，推荐<b>稀豆粉米线</b>，黏糊浓郁，适合出发环湖前垫肚子。</p>
+          </li>
+        </ul>
+        <p class="food-src">来源：小红书《大理36年土著总结的大理美食攻略》、《关于我在云南呆了11天一顿都没踩坑的美食记》</p>
+      </article>
+
+      <!-- 丽江 -->
+      <article class="food-card" data-city="lijiang">
+        <div class="food-head"><span class="city-dot"></span><h3>丽江</h3><span class="food-count">6 家 · 腊排骨/藏餐</span></div>
+        <p class="food-sum">雪山下来吃腊排骨，古城第一晚吃云南菜；想省钱就去忠义市场夜市。</p>
+        <ul class="food-list">
+          <li>
+            <div class="f-name">阿妈腊排骨 <span class="f-tag">腊排骨</span></div>
+            <p>腊排骨火锅咸香，五个人吃完约 <b>¥180</b>，性价比高；八点半门口还在排队，饭点早点去。</p>
+          </li>
+          <li>
+            <div class="f-name">尼玛藏家风味 <span class="f-tag">藏餐</span></div>
+            <p><b>牦牛肉火锅</b>肉嫩，酥油茶咸甜都有；卖完就收，第一天没吃到的话第二天下午早点去。</p>
+          </li>
+          <li>
+            <div class="f-name">滇西王子 <span class="f-tag">云南菜</span></div>
+            <p>古城里的连锁云南菜，晚上有表演、服务周到，适合抵达丽江第一晚不想踩雷。</p>
+          </li>
+          <li>
+            <div class="f-name">老地方小吃 <span class="f-tag">家常菜</span></div>
+            <p>分量大、价格实惠、很下饭；老板会劝你吃完再点，别一上来点太多。</p>
+          </li>
+          <li>
+            <div class="f-name">滇三剁米线 <span class="f-tag">米线</span></div>
+            <p>本地人占多数，招牌是<b>干拌烧肉米线</b>；附近美食街的炸小土豆可以顺手买一份。</p>
+          </li>
+          <li>
+            <div class="f-name">忠义市场夜市 <span class="f-tag">夜市</span></div>
+            <p>刘阿姨热卤拌菜、小东北鱿鱼哥铁板鱿鱼、刘孃孃烤饵块乳扇，傍晚去，一次吃到多种小吃。</p>
+          </li>
+        </ul>
+        <p class="food-src">来源：小红书《关于我在云南呆了11天一顿都没踩坑的美食记》、《丽江腊排骨，这家真的好吃》、《丽江本地人私藏的几家·忠义市场逛吃清单》</p>
+      </article>
+
+      <!-- 香格里拉 -->
+      <article class="food-card" data-city="shangrila">
+        <div class="food-head"><span class="city-dot"></span><h3>香格里拉</h3><span class="food-count">6 家 · 牦牛肉</span></div>
+        <p class="food-sum">独克宗古城为主，牦牛肉火锅、藏餐、醋米线轮着吃；第一晚别吃太撑、别喝酒。</p>
+        <ul class="food-list">
+          <li>
+            <div class="f-name">鑫凌藏餐吧 <span class="f-tag">藏餐</span></div>
+            <p><b>牦牛肉干锅</b>几乎桌桌见底，酥油茶、青稞饼配着吃；玫瑰手工酸奶强推，辣度可以选。</p>
+          </li>
+          <li>
+            <div class="f-name">亿头牛藏式火锅 <span class="f-tag">古城</span></div>
+            <p>藏式火锅香气足、份量足、价格便宜，两个人点一锅常常吃不完。</p>
+          </li>
+          <li>
+            <div class="f-name">双月小吃 <span class="f-tag">古城北门</span></div>
+            <p>一屋子本地人，<b>青椒牦牛肉</b>巨下饭，鱼约 <b>¥35</b>；想吃得实在就来这家。</p>
+          </li>
+          <li>
+            <div class="f-name">老仓醋米线 <span class="f-tag">米线</span></div>
+            <p>吃法特别：<b>先喝醋再吃米线</b>，醋接近苹果醋；米线推荐宽的，连吃两天不腻。</p>
+          </li>
+          <li>
+            <div class="f-name">郭得好·黄辣丁鱼火锅 <span class="f-tag">鱼火锅</span></div>
+            <p>锅底香气很冲，蘸水由店员调好；两个人约 <b>¥100</b>，性价比高。</p>
+          </li>
+          <li>
+            <div class="f-name">佳佳小吃 <span class="f-tag">家常菜</span></div>
+            <p>民宿老板推荐，云南家常味；鸡爪不错，其他菜中规中矩，适合不想再吃火锅时换口。</p>
+          </li>
+        </ul>
+        <p class="food-src">来源：小红书《香格里拉美食0踩雷推荐，附价格》、《关于我在云南呆了11天一顿都没踩坑的美食记》</p>
+      </article>
+
+    </div>
+
+    <div class="callout" style="margin-top:20px">
+      <b>点单提醒：</b>云南菜分量普遍大，两个人先点 2 菜 1 主食，不够再加；野生菌和见手青必须煮熟；
+      丽江腊排骨偏咸，可以让店家少盐或多加汤；高原第一晚少酒、少油腻，牦牛肉火锅别吃太撑。
+    </div>
+  </section>
+
   <!-- ================= STAY ================= -->
   <section id="stay">
     <div class="sec-head">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <h2>住哪儿</h2>
       <span class="en">Stay</span>
     </div>
@@ -1012,7 +1236,7 @@
   <!-- ================= BOOKING ================= -->
   <section id="booking">
     <div class="sec-head">
-      <span class="num">06</span>
+      <span class="num">07</span>
       <h2>订票清单</h2>
       <span class="en">Checklist</span>
     </div>
@@ -1035,7 +1259,7 @@
   <!-- ================= BUDGET ================= -->
   <section id="budget">
     <div class="sec-head">
-      <span class="num">07</span>
+      <span class="num">08</span>
       <h2>预算参考</h2>
       <span class="en">Budget</span>
     </div>
@@ -1053,7 +1277,7 @@
   <!-- ================= TIPS ================= -->
   <section id="tips">
     <div class="sec-head">
-      <span class="num">08</span>
+      <span class="num">09</span>
       <h2>出发前记住这 8 条</h2>
       <span class="en">Notes</span>
     </div>
@@ -1072,7 +1296,7 @@
   <!-- ================= BACKUP ================= -->
   <section id="backup">
     <div class="sec-head">
-      <span class="num">09</span>
+      <span class="num">10</span>
       <h2>备用方案</h2>
       <span class="en">Plan B</span>
     </div>
